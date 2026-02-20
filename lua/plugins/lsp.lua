@@ -15,6 +15,8 @@ return {
             "typescriptreact",
           },
         },
+        dockerls = {},
+        docker_compose_language_service = {},
       },
       tsserver = {
         settings = {
