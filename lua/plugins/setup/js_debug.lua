@@ -27,6 +27,20 @@ require("dap").configurations.javascript = {
     cwd = "${workspaceFolder}",
     console = "integratedTerminal",
   },
+  {
+    type = "pwa-node",
+    request = "launch",
+    name = "Debug Jest Current File",
+    runtimeExecutable = "node",
+    runtimeArgs = {
+      "./node_modules/jest/bin/jest.js",
+      "${file}",
+      "--runInBand",
+    },
+    cwd = "${workspaceFolder}",
+    console = "integratedTerminal",
+    internalConsoleOptions = "neverOpen",
+  },
 }
 
 dap.configurations.typescript = dap.configurations.javascript
