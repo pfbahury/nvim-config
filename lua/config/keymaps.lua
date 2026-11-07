@@ -13,5 +13,13 @@ map({ "n", "t" }, "<C-;>", function()
 end, { desc = "Terminal (Root Dir)" })
 
 -- Ctrl-/ to toggle comment
-map("n", "<C-/>", "gcc", { remap = true, desc = "Toggle Comment" })
-map("x", "<C-/>", "gc", { remap = true, desc = "Toggle Comment" })
+vim.keymap.del("n", "<C-_>")
+vim.keymap.del("t", "<C-_>")
+map("n", "<C-_>", "gcc", { remap = true, desc = "Toggle Comment" })
+map("x", "<C-_>", "gc", { remap = true, desc = "Toggle Comment" })
+
+local gitignore = require("gitignore")
+map("n", "<leader>gi", gitignore.generate, { desc = "Create .gitignore" })
+
+-- Ctrl-Backspace to delete previous word while in insert mode
+map("i", "<C-H>", "<C-w>", { desc = "Delete previous word" })
